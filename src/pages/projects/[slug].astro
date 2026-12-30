@@ -1,0 +1,108 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Picture from "../../components/Picture.astro";
+import { projects, asset, pad, category } from "../../data/projects";
+import { url, root } from "../../utils/routes";
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, i },
+  }));
+}
+const { p, i } = Astro.props;
+const next = projects[(i + 1) % projects.length];
+---
+
+<Layout title={p.title} description={p.intro} cover={asset(p)}>
+  <article
+    class:list={[p.slug, { dark: [6, 9].includes(i), reverse: i % 2 }]}
+    style={"--tone:" + p.tone}
+  >
+    <small>
+      <a href={root + "#" + category(p).toLowerCase()}>{category(p)}</a> /{" "}
+      {pad(i + 1)} — {p.type} {p.place} {p.year}
+    </small>
+    <h1>{p.title}</h1>
+    {p.award && <p>{p.award}</p>}
+    {i === 1 && (
+      <p>
+        Research proposal and competition entry submitted to Light of Tomorrow
+        by VELUX 2026
+      </p>
+    )}
+    <div class="study">
+      <button class="plate" data-image="0">
+        <Picture id={asset(p)} alt={p.images[0]} eager />
+      </button>
+      {p.light && (
+        <label>
+          {p.light} · Visualisation
+          <input type="range" min="0" max="100" value="50" />
+        </label>
+      )}
+    </div>
+    <div class="split story">
+      <h2>{p.intro}</h2>
+      <div>
+        <small>Design development</small>
+        <p>{p.detail}</p>
+        {i < 2 && (
+          <p>In collaboration with Kiarokh Kankash and Dr. Mehdi Tavakoli.</p>
+        )}
+      </div>
+    </div>
+    {p.steps && (
+      <div class="steps">
+        <h3>
+          {i === 3
+            ? "Site analysis"
+            : i === 1
+              ? "From Orosi to adaptive glazing"
+              : "Design sequence"}
+        </h3>
+        {p.steps.map((n, j) => (
+          <button data-step={n} aria-pressed={j === 0}>
+            {pad(j + 1)} / {p.images[n]}
+          </button>
+        ))}
+      </div>
+    )}
+    <div class="plates">
+      {[
+        ...new Set([...(p.steps || []), ...p.images.map((_, n) => n).slice(1)]),
+      ].map((n) => (
+        <button class="plate" data-image={n}>
+          <Picture id={asset(p, n)} alt={p.images[n]} small />
+          <small>
+            {pad(n)} / {p.images[n]} +
+          </small>
+        </button>
+      ))}
+    </div>
+    <a class="next" href={url(next)}>
+      <div class="nextPhoto">
+        <Picture id={asset(next)} alt={next.images[0]} />
+      </div>
+      <small>Next project / {pad(((i + 1) % 11) + 1)}</small>
+      <h2>{next.title} →</h2>
+    </a>
+  </article>
+  <dialog aria-label="Image viewer" data-lenis-prevent>
+    <div class="stage">
+      <img alt="" />
+    </div>
+    <div class="bar">
+      <button aria-label="Previous image">←</button>
+      <button aria-label="Zoom out">−</button>
+      <button>Reset</button>
+      <button aria-label="Zoom in">+</button>
+      <button>Fullscreen</button>
+      <button aria-label="Next image">→</button>
+      <button>Close</button>
+    </div>
+    <small aria-live="polite"></small>
+  </dialog>
+  <script>
+    import "../../scripts/viewer";
+  </script>
+</Layout>
