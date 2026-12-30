@@ -14,6 +14,7 @@ for (const [type, width, height] of [
     p.on("pageerror", console.error);
     await p.goto(process.env.QA_URL || "http://localhost:4321/");
     await p.locator(".profileCopy a").click();
+    await p.locator(".hero:not(.emerging)").waitFor();
     await p.waitForTimeout(1000);
     const shot = async (n) => {
       await p.waitForTimeout(820);

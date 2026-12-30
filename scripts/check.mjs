@@ -22,6 +22,7 @@ for (const [browser, width, height] of [
     await p.waitForTimeout(1400);
     await p.screenshot({ path: "/tmp/home" + width + ".jpg" });
     await p.locator(".profileCopy a").click();
+    await p.locator(".hero:not(.emerging)").waitFor();
     await p.locator('[data-slide="1"]').click();
     await p.locator('[data-slide="-1"]').click();
     await p.locator(".menuLink").click();

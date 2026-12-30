@@ -25,6 +25,7 @@ for (const [type, width, height] of [
     );
     await shot("intro");
     await p.locator(".profileCopy a").click();
+    await p.locator(".hero:not(.emerging)").waitFor();
     await shot("show");
     await p.locator(".drawToggle").click();
     await shot("trace");

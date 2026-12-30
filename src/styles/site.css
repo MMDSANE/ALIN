@@ -1581,3 +1581,136 @@ header.floating nav {
     font-size: 11vw;
   }
 }
+.passage {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prologue.cinematic {
+    margin-bottom: -100svh;
+  }
+  .prologue.cinematic:after {
+    content: "";
+    display: block;
+    height: 116svh;
+  }
+  .cinematic .portrait {
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .cinematic .portrait > img {
+    scale: var(--zoom, 1);
+  }
+  .cinematic .profileCopy {
+    translate: calc(var(--leave, 0) * -10vw) 0;
+    filter: opacity(calc(1 - var(--leave, 0)));
+  }
+  .cinematic .passage {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--screen);
+    pointer-events: none;
+    overflow: hidden;
+    background: rgba(13, 11, 10, var(--veil, 0));
+    color: #faf7ef;
+  }
+  .rib {
+    position: absolute;
+    width: 200px;
+    height: 383px;
+    border-radius: 100px 100px 0 0;
+    transform-origin: 0 0;
+    opacity: 0;
+    border: 1px solid #ffdbaf99;
+    box-shadow:
+      inset 4px 1px 5px #ff7b403d,
+      inset -2px 0 1px #fff3,
+      0 0 4px #ff6c1733;
+  }
+  .rib:nth-child(4n + 1) {
+    border-color: #ff5a25;
+    box-shadow:
+      inset 3px 1px 2px #ffcba4aa,
+      inset -6px 0 18px #ff4d1630;
+  }
+  .rib:nth-child(4n + 2) {
+    border-color: #e1cfc372;
+    box-shadow: inset 5px 0 1px #ccb39c44;
+  }
+  .passageType,
+  .passageNote {
+    display: flex;
+    position: absolute;
+    justify-content: space-between;
+    align-items: center;
+    left: var(--edge);
+    right: var(--edge);
+    opacity: var(--words, 0);
+  }
+  .passageType {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 7vw;
+    font-weight: 510;
+    letter-spacing: -0.07em;
+  }
+  .passageType span:first-child {
+    translate: calc((var(--depth) - 0.5) * -8vw) 0;
+  }
+  .passageType span:last-child {
+    translate: calc((var(--depth) - 0.5) * 8vw) 0;
+  }
+  .passageNote {
+    bottom: 6%;
+    gap: 2vw;
+  }
+  .passageNote span {
+    background: var(--signal);
+    height: 1px;
+    flex: 1;
+    transform-origin: left;
+    scale: var(--depth) 1;
+  }
+  .cinematic + #exhibition .hero {
+    z-index: 2;
+  }
+  .hero.emerging {
+    pointer-events: none;
+  }
+  .emerging .heroBody,
+  .emerging .heroFoot {
+    opacity: var(--arrival, 0);
+    translate: 0 calc((1 - var(--arrival, 0)) * 42px);
+  }
+  .emerging .scene img {
+    scale: calc(1.25 - var(--arrival, 0) * 0.25);
+  }
+  @media (max-width: 760px) {
+    .passageType {
+      top: 12%;
+      font-size: 10vw;
+    }
+    .passageNote {
+      bottom: 4%;
+    }
+    .passageNote small {
+      font-size: 9px;
+    }
+    .cinematic .portrait > img {
+      mask-image: linear-gradient(
+        black calc(100% - var(--leave, 0) * 22%),
+        rgba(0, 0, 0, calc(1 - var(--leave, 0)))
+      );
+    }
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .emerging .scene {
+    translate: 0 calc((1 - var(--arrival, 0)) * 22svh);
+  }
+}
+.pastBio .profileCopy {
+  pointer-events: none;
+}

@@ -1,3 +1,4 @@
+import { entrance as startEntrance } from "../animations/entrance";
 import { file } from "../utils/routes";
 const menu = document.querySelector<HTMLElement>("#menu")!;
 const toggle = document.querySelector<HTMLAnchorElement>(".menuLink")!;
@@ -199,3 +200,4 @@ if (entrance) {
     { passive: true },
   );
 }
+if (entrance && !reduced) startEntrance();

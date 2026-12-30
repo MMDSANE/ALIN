@@ -7,6 +7,17 @@ export function start() {
     const lenis = new Lenis({
       prevent: (node) => node.id === "menu" || node.tagName === "DIALOG",
     });
+    const enter = document.querySelector<HTMLAnchorElement>(".profileCopy a");
+    if (enter)
+      enter.onclick = (e) => {
+        if (!e.detail || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+          return;
+        e.preventDefault();
+        lenis.scrollTo("#exhibition", {
+          duration: 1.55,
+          easing: (t: number) => t * t * (3 - 2 * t),
+        });
+      };
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
