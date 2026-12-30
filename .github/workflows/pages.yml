@@ -1,0 +1,46 @@
+name: Exhibition
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Resolve Pages address
+        env:
+          CUSTOM_SITE: ${{ vars.SITE_URL }}
+          CUSTOM_PATH: ${{ vars.BASE_PATH }}
+        run: |
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          repo=${GITHUB_REPOSITORY#*/}
+          path="/$repo"
+          if [[ "${repo,,}" == "$owner.github.io" || -n "$CUSTOM_SITE" ]]; then path="/"; fi
+          echo "SITE_URL=${CUSTOM_SITE:-https://$owner.github.io}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${CUSTOM_PATH:-$path}" >> "$GITHUB_ENV"
+      - run: npm run build
+      - run: node scripts/validate.mjs
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
