@@ -1,0 +1,5 @@
+node_modules/
+.astro/
+dist/
+.venv/
+.DS_Store
