@@ -120,10 +120,10 @@ header {
   z-index: 4;
 }
 .home header {
-  background: linear-gradient(#110b0988, transparent);
+  background: transparent;
   position: absolute;
   width: 100%;
-  color: white;
+  color: var(--ink);
   top: 0;
 }
 .brand {
@@ -252,7 +252,7 @@ header nav a {
   height: 8px;
   background: var(--signal);
 }
-.hero h1 {
+.hero h2 {
   font-size: min(12.6vw, 22vh);
   font-weight: 560;
   letter-spacing: -0.06em;
@@ -577,7 +577,7 @@ body:has(dialog[open], #menu.open) {
   .first .heroBody > div:first-child > * {
     animation: rise 0.75s both;
   }
-  .first .hero h1 {
+  .first .hero h2 {
     animation-delay: 0.09s;
   }
   .first .subtitle {
@@ -625,7 +625,7 @@ body:has(dialog[open], #menu.open) {
     display: block;
     padding-bottom: 24px;
   }
-  .hero h1 {
+  .hero h2 {
     font-size: 16.5vw;
     margin-block: 14px;
   }
@@ -743,7 +743,7 @@ body:has(dialog[open], #menu.open) {
   font-display: swap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #index {
+  #exhibition {
     height: 160svh;
     min-height: 864px;
   }
@@ -753,7 +753,7 @@ body:has(dialog[open], #menu.open) {
   }
 }
 @media (max-width: 760px) {
-  .hero h1 {
+  .hero h2 {
     font-size: 16.8vw;
   }
   .scene img {
@@ -836,7 +836,7 @@ header.floating nav {
   .cut {
     display: none;
   }
-  #index {
+  #exhibition {
     height: auto;
     min-height: 0;
   }
@@ -1364,5 +1364,220 @@ header.floating nav {
 @media (max-width: 760px) {
   .tracing text {
     display: none;
+  }
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  padding: clamp(112px, 14svh, 165px) var(--edge) 6svh;
+}
+.portrait img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 76%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 26%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 29%);
+}
+.profileCopy {
+  width: min(35vw, 470px);
+}
+.profileCopy h1 {
+  font-size: min(6.6vw, 11svh);
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  margin: 0.32em 0 0.45em -0.05em;
+}
+.profileCopy h1 span {
+  color: var(--signal);
+}
+.profileCopy p {
+  font-size: clamp(14px, 1.08vw, 18px);
+  line-height: 1.52;
+  max-width: 43ch;
+  margin: 0 0 0.9em;
+  text-wrap: pretty;
+}
+.profileCopy a {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 3svh;
+  letter-spacing: 0.06em;
+}
+.profileCopy a span {
+  display: grid;
+  place-items: center;
+  letter-spacing: 0;
+  border: 1px solid #838383;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font: 21px "Inter Variable";
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.profileCopy a:hover span {
+  background: var(--ink);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .first .profileCopy {
+    animation: rise 0.75s both;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .portrait {
+    display: block;
+    padding: 76px 0 36px;
+    background: var(--paper);
+  }
+  .portrait img {
+    position: static;
+    width: 100%;
+    height: clamp(260px, 43svh, 85vw);
+    object-position: 51% 30%;
+    mask-image: none;
+  }
+  .profileCopy {
+    width: auto;
+    padding: 26px var(--edge) 0;
+  }
+  .profileCopy h1 {
+    font-size: clamp(35px, 8.7vw, 68px);
+    margin: 0.35em 0 0.5em;
+  }
+  .profileCopy h1 br {
+    display: none;
+  }
+
+  .profileCopy p {
+    max-width: 64ch;
+  }
+  .profileCopy a {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  #exhibition {
+    --stage: clamp(195px, 78vw, 52svh);
+    background: #161614;
+  }
+  .hero {
+    background: #161614;
+    min-height: 560px;
+    height: calc(var(--stage) + 365px);
+    padding-top: 68px;
+    justify-content: space-between;
+  }
+  .hero .scene,
+  .hero .cut {
+    position: absolute;
+    inset: 68px 0 auto;
+    height: var(--stage);
+    min-height: 195px;
+  }
+  .hero .scene img,
+  .hero .cut img {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+  .hero:after,
+  .hero.object:after {
+    display: none;
+  }
+  .heroBody {
+    margin-top: auto;
+    padding-bottom: 18px;
+  }
+  .hero h2 {
+    margin-block: 10px;
+    font-size: min(16vw, 9svh);
+  }
+  .hero .controls {
+    margin-top: 20px;
+  }
+  .heroFoot {
+    height: 66px;
+  }
+  .frame.feature {
+    height: auto;
+    perspective: none;
+    width: 100%;
+    margin: 0;
+  }
+  .frame.feature .work {
+    position: relative;
+    padding: 0;
+    display: block;
+    height: auto;
+    background: none;
+    color: inherit;
+  }
+  .frame.feature .work > div {
+    position: relative;
+    inset: auto;
+    margin-bottom: 16px;
+    z-index: auto;
+  }
+  .frame.feature .work:after {
+    display: none;
+  }
+  .frame .work > div > img,
+  .frame.feature .work > div > img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    transform: none;
+  }
+  .frame .second {
+    display: none;
+  }
+  .frame.feature h3 {
+    font-size: clamp(28px, 7vw, 46px);
+  }
+  .nextPhoto {
+    height: auto;
+  }
+  .nextPhoto img {
+    height: auto;
+    object-fit: contain;
+  }
+  .shutters {
+    height: 99svh;
+  }
+  .window {
+    height: 55vw;
+    top: calc(50svh - 27.5vw);
+  }
+  .face img {
+    object-fit: contain;
+    background: #171715;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero .scene,
+  .hero .cut {
+    inset: 68px 0 auto;
+  }
+  .heroBody {
+    padding-bottom: 32px;
+  }
+  .hero h2 {
+    font-size: 11vw;
   }
 }

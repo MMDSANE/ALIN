@@ -18,7 +18,7 @@ Select Archive to jump to a work. Open a drawing for drag, pinch, wheel or keybo
 
 ## GitHub Pages
 
-After owner approval, commit the source, public assets, lockfile and workflow to the chosen repository. Choose GitHub Actions under Settings → Pages. Pull requests build and validate only. To publish, run Exhibition manually in Actions. The job computes the owner domain and repository path, then uploads dist and deploys with the Pages token. No server runtime is needed.
+After owner approval, commit the source, public assets, lockfile and workflow to the chosen repository. Choose GitHub Actions under Settings → Pages. Pull requests build and validate only. Every push to main builds and publishes the exhibition. Manual deployment is also available in Actions. The job computes the owner domain and repository path, then uploads dist and deploys with the Pages token. No server runtime is needed.
 
 For a custom hostname configure DNS and the Pages custom domain first. Set repository variable SITE_URL to the HTTPS origin without a path. BASE_PATH defaults to / for a custom origin. Override BASE_PATH for a subdirectory. Verify both variables in a local build before publication.
 

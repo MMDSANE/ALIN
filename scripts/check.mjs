@@ -21,11 +21,17 @@ for (const [browser, width, height] of [
     await p.goto(base);
     await p.waitForTimeout(1400);
     await p.screenshot({ path: "/tmp/home" + width + ".jpg" });
+    await p.locator(".profileCopy a").click();
     await p.locator('[data-slide="1"]').click();
     await p.locator('[data-slide="-1"]').click();
     await p.locator(".menuLink").click();
     await p.keyboard.press("Escape");
-    await p.evaluate(() => scrollTo(0, innerHeight * 0.57));
+    await p.evaluate(() =>
+      scrollTo(
+        0,
+        document.querySelector("#exhibition").offsetTop + innerHeight * 0.57,
+      ),
+    );
     await p.waitForTimeout(300);
     await p.screenshot({ path: "/tmp/object" + width + ".jpg" });
     await p.evaluate(() => scrollTo(0, 0));

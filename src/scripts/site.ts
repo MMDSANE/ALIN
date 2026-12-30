@@ -65,27 +65,17 @@ function toggleTrace(on: boolean) {
 }
 if (trace && drawing) {
   trace.onclick = () => toggleTrace(!entrance?.classList.contains("traced"));
-  const align = () => {
-    const narrow =
-      matchMedia("(max-aspect-ratio:3/4)").matches &&
-      document.querySelector(".scene source");
-    const width = narrow ? 472 : 1250;
-    const box = entrance!.getBoundingClientRect();
-    const visibleWidth = Math.min(width, (626 * box.width) / box.height);
-    const offset = innerWidth <= 760 ? 0.44 : 0.5;
+  const align = () =>
     drawing.setAttribute(
-      "viewBox",
-      [
-        (narrow ? 310 : 0) + (width - visibleWidth) * offset,
-        0,
-        visibleWidth,
-        626,
-      ].join(" "),
+      "preserveAspectRatio",
+      matchMedia(
+        "(max-width:760px),(max-width:1024px) and (orientation:portrait)",
+      ).matches
+        ? "xMidYMid meet"
+        : "xMidYMid slice",
     );
-  };
   align();
   addEventListener("resize", align);
-  addEventListener("slidechange", align);
 }
 if (matchMedia("(any-pointer:fine)").matches)
   import("../animations/pointer").then((m) => m.pointer());
@@ -99,15 +89,12 @@ document.querySelectorAll<HTMLButtonElement>("[data-slide]").forEach(
       const link = covers[index];
       link.hidden = false;
       const pic = document.querySelector<HTMLImageElement>(".scene img")!;
-      const source = document.querySelector<HTMLSourceElement>(".scene source");
-      if (source)
-        source.media = index === 0 ? "(max-aspect-ratio:3/4)" : "not all";
       pic.removeAttribute("srcset");
       pic.src = file(link.dataset.cover!);
       pic.alt = link.dataset.alt!;
       toggleTrace(false);
       entrance?.classList.toggle("alternate", index !== 0);
-      dispatchEvent(new Event("slidechange"));
+
       document.querySelector("#current")!.textContent = String(
         index + 1,
       ).padStart(2, "0");
@@ -129,7 +116,12 @@ if (!reduced && cut) {
   const scroll = () => {
     const progress = Math.min(
       1,
-      Math.max(0, (scrollY / innerHeight - 0.09) / 0.46),
+      Math.max(
+        0,
+        (-hero.parentElement!.getBoundingClientRect().top / innerHeight -
+          0.09) /
+          0.46,
+      ),
     );
     const t = progress * progress * (3 - 2 * progress);
     const gap = 1 - t;
@@ -156,6 +148,7 @@ if (!reduced && cut) {
       covers.forEach((a, i) => (a.hidden = i !== (object ? 8 : index)));
     }
   };
+  addEventListener("resize", scroll);
   addEventListener("scroll", scroll, { passive: true });
   scroll();
 }

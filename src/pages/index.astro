@@ -1,4 +1,5 @@
 ---
+import Portrait from "../components/Portrait.astro";
 import Tracing from "../components/Tracing.astro";
 import Layout from "../layouts/Layout.astro";
 import Picture from "../components/Picture.astro";
@@ -14,22 +15,20 @@ import { url, file } from "../utils/routes";
 ---
 
 <Layout title="ALIN" home>
-  <div id="index">
+  <Portrait />
+  <div id="exhibition">
     <section class="hero" aria-label="Featured projects">
       <div class="scene">
-        <picture>
-          <source media="(max-aspect-ratio: 3/4)" srcset={file("entry")} />
-          <Picture id="3-1" alt={projects[0].images[0]} eager />
-        </picture>
+        <Picture id="3-1" alt={projects[0].images[0]} />
         <Tracing />
       </div>
       <div class="cut">
-        <Picture id="20-0" alt="blvnc table lamp" eager />
+        <Picture id="20-0" alt="blvnc table lamp" />
       </div>
       <div class="heroBody">
         <div>
           <small class="tag">Digital Design Exhibition</small>
-          <h1>ALIN</h1>
+          <h2>ALIN</h2>
           <div class="subtitle">From space to object.</div>
         </div>
         <div class="controls">
@@ -239,7 +238,7 @@ import { url, file } from "../utils/routes";
         <details open>
           <summary>Practice</summary>
           <p>
-            Architectural Designer · Metric Engineers Group
+            Architectural and Furniture Designer · Metric Engineers Group
             <br />
             September 2024 – Present
             <br />
@@ -263,13 +262,8 @@ import { url, file } from "../utils/routes";
         </details>
         <details>
           <summary>Education</summary>
-          <p>Azad University of Shiraz (IAU)</p>
-          <p>
-            M.A. Architecture · Expected 2027
-            <br />
-            Proposed thesis on adaptive daylight modulation in building
-            transformation.
-          </p>
+          <p>Islamic Azad University, Shiraz</p>
+          <p>Master’s degree in Architecture</p>
           <p>
             B.Sc. Architectural Engineering · 2020–2024
             <br />

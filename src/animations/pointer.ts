@@ -41,7 +41,8 @@ export function pointer() {
       target.closest(".hero") &&
       !hero?.matches(".object,.alternate,.traced") &&
       !target.closest(".heroBody>div:first-child,.controls,.heroFoot") &&
-      scrollY < innerHeight * 0.1;
+      hero!.getBoundingClientRect().top >= 0 &&
+      !hero!.classList.contains("departing");
     const mode = inspect
       ? "inspect"
       : action?.matches("[data-preview]")

@@ -50,6 +50,18 @@ export function exhibition() {
     const title = el.querySelector<HTMLElement>("h3")!;
     const side = n % 2 ? -1 : 1;
     return (t) => {
+      if (
+        matchMedia(
+          "(max-width:760px),(max-width:1024px) and (orientation:portrait)",
+        ).matches
+      ) {
+        work.style.removeProperty("transform");
+        first.style.removeProperty("transform");
+        title.style.removeProperty("transform");
+        next.removeAttribute("style");
+        first.style.removeProperty("filter");
+        return;
+      }
       const entry = ease(t * 2.9);
       const swap =
         n === 6

@@ -12,7 +12,8 @@ for (const [type, width, height] of [
     });
     p.setDefaultTimeout(4500);
     p.on("pageerror", console.error);
-    await p.goto("http://localhost:4321/");
+    await p.goto(process.env.QA_URL || "http://localhost:4321/");
+    await p.locator(".profileCopy a").click();
     await p.waitForTimeout(1000);
     const shot = async (n) => {
       await p.waitForTimeout(820);
@@ -34,7 +35,12 @@ for (const [type, width, height] of [
     await p.locator('#menu [data-section="1"]').hover();
     await shot("menu");
     await p.keyboard.press("Escape");
-    await p.evaluate(() => scrollTo(0, innerHeight * 0.32));
+    await p.evaluate(() =>
+      scrollTo(
+        0,
+        document.querySelector("#exhibition").offsetTop + innerHeight * 0.32,
+      ),
+    );
     await shot("arch");
     await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(500);

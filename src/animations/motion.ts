@@ -15,10 +15,13 @@ export function start() {
       ScrollTrigger.refresh();
     });
   }
-  if (document.querySelector(".hero")) {
+  if (
+    document.querySelector(".hero") &&
+    !matchMedia("(max-width:1024px) and (orientation:portrait)").matches
+  ) {
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: "#index",
+        trigger: "#exhibition",
         start: "top top",
         end: "bottom bottom",
         scrub: true,

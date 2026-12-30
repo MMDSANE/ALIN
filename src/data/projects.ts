@@ -1,5 +1,5 @@
 export const designer = "MohammadAli Maharlouei";
-export const role = "Architectural & Product Designer";
+export const role = "Architectural & Object Designer";
 export const pad = (n: number) => String(n).padStart(2, "0");
 export type Work = {
   slug: string;
