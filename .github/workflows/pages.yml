@@ -1,12 +1,17 @@
 name: Exhibition
 on:
   workflow_dispatch:
+    inputs:
+      arm:
+        description: Use Ubuntu ARM64 runners
+        type: boolean
+        default: false
   pull_request:
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.arm && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +39,7 @@ jobs:
   deploy:
     needs: build
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.arm && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     permissions:
       pages: write
       id-token: write
