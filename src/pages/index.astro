@@ -1,0 +1,303 @@
+---
+import Tracing from "../components/Tracing.astro";
+import Layout from "../layouts/Layout.astro";
+import Picture from "../components/Picture.astro";
+import {
+  projects,
+  designer,
+  role,
+  category,
+  pad,
+  asset,
+} from "../data/projects";
+import { url, file } from "../utils/routes";
+---
+
+<Layout title="ALIN" home>
+  <div id="index">
+    <section class="hero" aria-label="Featured projects">
+      <div class="scene">
+        <picture>
+          <source media="(max-aspect-ratio: 3/4)" srcset={file("entry")} />
+          <Picture id="3-1" alt={projects[0].images[0]} eager />
+        </picture>
+        <Tracing />
+      </div>
+      <div class="cut">
+        <Picture id="20-0" alt="blvnc table lamp" eager />
+      </div>
+      <div class="heroBody">
+        <div>
+          <small class="tag">Digital Design Exhibition</small>
+          <h1>ALIN</h1>
+          <div class="subtitle">From space to object.</div>
+        </div>
+        <div class="controls">
+          <button
+            class="drawToggle"
+            aria-pressed="false"
+            aria-label="Toggle architectural tracing"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M4 23V10a8 8 0 0 1 16 0v13M1 20h22M1 10h22M12 0v24M7 20V10a5 5 0 0 1 10 0v10" />
+            </svg>
+            <span>Trace</span>
+          </button>
+          <div class="counter">
+            <small id="current">01</small>
+            <div class="track">
+              <div></div>
+            </div>
+            <small>11</small>
+          </div>
+          <button aria-label="Previous project" data-slide="-1">
+            ←
+          </button>
+          <button aria-label="Next project" data-slide="1">
+            →
+          </button>
+        </div>
+      </div>
+      <div class="heroFoot">
+        <a href="#architecture">
+          <span>↓</span>Scroll to explore
+        </a>
+        <div aria-live="polite">
+          {projects.map((p, i) => (
+            <a
+              hidden={i !== 0}
+              data-cover={i ? asset(p) : "3-1"}
+              data-alt={p.images[0]}
+              href={url(p)}
+            >
+              {p.title} <span>↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="archive">
+    <div class="switch">
+      <a href="#architecture">Exhibition</a>
+      <a href="#archive">Archive</a>
+    </div>
+    <div class="rows">
+      <h2>Archive</h2>
+      {projects.map((p, i) => (
+        <a href={url(p)} data-preview={file(asset(p))}>
+          <small>{pad(i + 1)}</small>
+          <strong>{p.title}</strong>
+          <span>
+            {category(p)} / {p.type}
+          </span>
+          <span>{p.award}</span>
+          <small>{p.year} ↗</small>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="collections">
+    {["Architecture", "Objects"].map((name, k) => (
+      <>
+        {k === 1 && (
+          <div class="sculpture" aria-hidden="true">
+            <div class="kinetic">
+              <canvas></canvas>
+              <div class="kineticText">
+                <small>Spatial study / 01</small>
+                <div>Space.</div>
+              </div>
+              <div class="kineticText">
+                <small>Spatial study / 02</small>
+                <div>Form.</div>
+              </div>
+              <div class="kineticText">
+                <small>Spatial study / 03</small>
+                <div>Object.</div>
+              </div>
+              <div class="ruler"></div>
+            </div>
+          </div>
+        )}
+        <section id={name.toLowerCase()}>
+          <small>
+            0{k + 1} / {k ? "Object" : "Space"}
+          </small>
+          <h2>{name}</h2>
+          <div class="gallery">
+            {projects.map(
+              (p, i) =>
+                category(p) === name && (
+                  <div
+                    class:list={[
+                      "frame",
+                      "w" + i,
+                      { feature: [0, 6, 10].includes(i) },
+                    ]}
+                    data-index={i}
+                  >
+                    <a href={url(p)} class="work">
+                      <div>
+                        <Picture
+                          id={asset(p)}
+                          alt={p.images[0]}
+                          small={![0, 5, 6, 10].includes(i)}
+                        />
+                        <div class="second" aria-hidden="true">
+                          <Picture
+                            id={asset(p, [4, 3, 5, 6, 5, 6, 1, 1, 2, 4, 1][i])}
+                            alt=""
+                            small
+                          />
+                        </div>
+                      </div>
+                      <small>
+                        {pad(i + 1)} / {p.type} {p.year}
+                      </small>
+                      <h3>{p.title} ↗</h3>
+                    </a>
+                  </div>
+                ),
+            )}
+          </div>
+        </section>
+      </>
+    ))}
+  </div>
+  <section id="research">
+    <small>03 / Research</small>
+    <h2>Adaptive daylight</h2>
+    <div class="shutters" aria-hidden="true">
+      <div class="window">
+        {Array.from({ length: 12 }, (_, i) => (
+          <div class="fin" style={"--offset:" + (-i * 100) / 12 + "%"}>
+            <div class="face">
+              <Picture id="6-2" alt="" />
+            </div>
+            <div class="face back">
+              <Picture id="5-0" alt="" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="split">
+      <Picture id="6-4" alt="Daylight model and parametric workflow" />
+      <div>
+        <h3>Spectral retrofitting</h3>
+        <p>
+          How does the colour of light passing through a facade affect the
+          people inside? A study of Shiraz’s Orosi windows considers wavelength
+          selection alongside energy loads and occupant well-being.
+        </p>
+        <p>
+          Research proposal and competition entry submitted to Light of Tomorrow
+          by VELUX 2026 with Kiarokh Kankash and Dr. Mehdi Tavakoli.
+        </p>
+        <a href={url(projects[1])}>Explore the light study ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="recognition">
+    <small>04 / Distinctions</small>
+    <h2>Recognition</h2>
+    {projects
+      .filter((p) => p.award)
+      .map((p) => (
+        <a href={url(p)} data-preview={file(asset(p))}>
+          <small>{p.year}</small>
+          <strong>{p.title}</strong>
+          <span>{p.award}</span>↗
+        </a>
+      ))}
+  </section>
+  <section id="about">
+    <small>05 / About</small>
+    <h2>{designer}</h2>
+    <div class="split">
+      <div>
+        <h3>{role}</h3>
+        <p>
+          Maharlouei studies how Iranian building traditions can inform
+          contemporary life. His work moves between the light entering a room
+          and the objects a hand touches inside it.
+        </p>
+        <p>
+          His research combines computational form-finding, sustainable
+          retrofitting and occupant-centred design.
+        </p>
+      </div>
+      <div>
+        <details open>
+          <summary>Practice</summary>
+          <p>
+            Architectural Designer · Metric Engineers Group
+            <br />
+            September 2024 – Present
+            <br />
+            Residential and commercial design development in Shiraz.
+          </p>
+          <p>
+            Architectural Graphic Designer · Varta Office
+            <br />
+            December 2021 – September 2024
+            <br />
+            Graphic design team lead and 3D presentation.
+          </p>
+          <p>
+            Architectural 3D Designer and Project Manager · 445 Engineering
+            Office
+            <br />
+            November 2022 – July 2023
+            <br />
+            Project delivery and visualisation.
+          </p>
+        </details>
+        <details>
+          <summary>Education</summary>
+          <p>Azad University of Shiraz (IAU)</p>
+          <p>
+            M.A. Architecture · Expected 2027
+            <br />
+            Proposed thesis on adaptive daylight modulation in building
+            transformation.
+          </p>
+          <p>
+            B.Sc. Architectural Engineering · 2020–2024
+            <br />
+            Reinterpreting Vernacular Identity through Modern Living Patterns.
+          </p>
+        </details>
+        <details>
+          <summary>Research activities</summary>
+          <p>
+            Spectral Retrofitting: Adaptive Daylight Modulation in Building
+            Transformation · VELUX submission
+          </p>
+          <p>
+            Escape Within: Reinterpreting Vernacular Identity through Modern
+            Living Patterns · Undergraduate thesis / technical project
+          </p>
+          <p>Human-Centric Design in Compact Living: A Multi-scalar Approach</p>
+        </details>
+        <details>
+          <summary>Tools and fabrication</summary>
+          <p>
+            Rhinoceros, Grasshopper, Blender and AI prompt engineering for
+            concept development. Lumion, Photoshop and InDesign for
+            presentation. ArchiCAD and AutoCAD for technical documentation.
+            Model making and 3D printing for prototypes.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+</Layout>
