@@ -1,0 +1,145 @@
+---
+import Picture from "../components/Picture.astro";
+import "lenis/dist/lenis.css";
+import "../styles/site.css";
+import { designer, role, pad } from "../data/projects";
+import { root, file } from "../utils/routes";
+const {
+  title,
+  description = designer +
+    " — " +
+    role +
+    ". From space to object. Eleven projects in architecture, furniture, lighting and industrial design.",
+  cover = "3-1",
+  home = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  "Home",
+  "Architecture",
+  "Objects",
+  "Research",
+  "Recognition",
+  "About",
+  "Contact",
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={root + "fonts/inter.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <title>{title} — {designer}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={root + "mark.svg"} />
+    <meta property="og:title" content={title + " — " + designer} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(file(cover), Astro.site)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": home ? "CollectionPage" : "CreativeWork",
+        name: title,
+        url: canonical,
+        description,
+        creator: { "@type": "Person", name: designer, jobTitle: role },
+      })}
+    />
+    <script is:inline>
+      try {
+        if (!sessionStorage.arch) {
+          document.documentElement.classList.add("first");
+          sessionStorage.arch = "1";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div class="journey" aria-hidden="true"></div>
+    <div class="sentinel"></div>
+    <header>
+      <a class="brand" href={root} title="Back to Home">
+        <svg viewBox="0 0 52 36" width="48" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 35 17 1h8L8 35zm13 0L30 1h8L21 35zm13 0 9-18 4 8-5 10zm15 0-3-6 4-8 7 14z"
+          />
+        </svg>
+        <span>
+          {designer}
+          <small>{role}</small>
+        </span>
+      </a>
+      <nav>
+        <a class="archiveLink" href={root + "#archive"}>
+          <i></i>Archive
+        </a>
+        <a href="#menu" class="menuLink">
+          Menu<b></b>
+        </a>
+      </nav>
+    </header>
+    <nav id="menu" aria-label="Exhibition navigation">
+      <a href="#main" class="close">
+        Close ×
+      </a>
+      {links.map((name, i) => (
+        <a
+          data-section={i}
+          href={root + (i ? "#" + name.toLowerCase() : "#index")}
+        >
+          <small>{pad(i)}</small>
+          {name}
+        </a>
+      ))}
+      <div class="menuArt" aria-hidden="true">
+        {["3-1", "7-0", "18-0", "5-0", "16-0", "4-1", "23-3"].map((id, i) => (
+          <div data-panel={i}>
+            <Picture id={id} alt="" small />
+          </div>
+        ))}
+        <small>ALIN / Exhibition guide</small>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer id="contact">
+      <small>06 / Contact</small>
+      <h2>
+        <a href="mailto:alinmaharlouei@gmail.com">
+          Let’s design
+          <br />
+          what’s next. ↗
+        </a>
+      </h2>
+      <div class="links">
+        <a href="mailto:alinmaharlouei@gmail.com">alinmaharlouei@gmail.com</a>
+        <a href="https://www.linkedin.com/in/alinmaharlouei/">LinkedIn ↗</a>
+        <a href="https://www.instagram.com/designed.by.alin/">Instagram ↗</a>
+        <a href={root + "documents/Arch+Obj.pdf"} download>
+          Portfolio PDF ↓
+        </a>
+        <a href={root + "#index"}>Back to Home ↑</a>
+      </div>
+    </footer>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
