@@ -1,0 +1,27 @@
+---
+import sizes from "../data/sizes.json";
+import { file } from "../utils/routes";
+interface Props {
+  id: string;
+  alt: string;
+  eager?: boolean;
+  small?: boolean;
+}
+const { id, alt, eager, small } = Astro.props;
+const { width, height } = sizes[id as keyof typeof sizes];
+---
+
+<img
+  src={file(id)}
+  {alt}
+  {width}
+  {height}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={alt === "blvnc table lamp" ? "low" : eager ? "high" : "auto"}
+  srcset={
+    width > 720
+      ? file(id + "-sm") + " 640w, " + file(id) + " " + width + "w"
+      : undefined
+  }
+  sizes={small ? "(min-width:800px) 48vw, 100vw" : "100vw"}
+/>
